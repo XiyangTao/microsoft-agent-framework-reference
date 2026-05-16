@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 选型决策树
+    url: https://github.com/XiyangTao/microsoft-agent-framework-reference/blob/main/docs/decision-tree.md
+    about: 不确定该用哪个 pattern？先看这里。
+  - name: 已知兼容性坑
+    url: https://github.com/XiyangTao/microsoft-agent-framework-reference/blob/main/docs/known-issues.md
+    about: 11 条已记录的踩坑 + 修复，提 issue 前先比对。

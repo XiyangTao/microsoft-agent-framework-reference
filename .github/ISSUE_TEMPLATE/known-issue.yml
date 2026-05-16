@@ -1,0 +1,31 @@
+name: 新踩坑 / Compat issue
+description: 提交一个 docs/known-issues.md 还没收的兼容性坑
+title: "[known-issue] "
+labels: [known-issue]
+body:
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 症状
+      placeholder: 报错 / 行为异常的最直接观察
+    validations:
+      required: true
+
+  - type: textarea
+    id: root
+    attributes:
+      label: 根因（如已查清）
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: 修复 / 绕过方法
+      render: python
+    validations:
+      required: true
+
+  - type: input
+    id: refs
+    attributes:
+      label: 参考资料
+      description: 官方 issue / changelog / blog 链接

@@ -1,0 +1,47 @@
+name: Bug 报告 / Bug report
+description: 跑某个 pattern 时出错、或测试失败 / pattern run failure or test failure
+title: "[bug] "
+labels: [bug]
+body:
+  - type: input
+    id: pattern
+    attributes:
+      label: 涉及的 pattern
+      description: 例如 sequential / hitl / a2a / 全部
+      placeholder: sequential
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: OS / Python 版本 / agent-framework 版本
+      placeholder: macOS 14.5 / Python 3.12 / agent-framework 1.4.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: 复现命令
+      render: bash
+      placeholder: python -m patterns.sequential
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: 报错 / 输出
+      description: 粘贴完整 stderr 或 runs/<日期>/<pattern>.log 里的关键段
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: checked
+    attributes:
+      label: 是否已对照 docs/known-issues.md
+      description: 11 条已知坑里看是否对得上
+      placeholder: 已查阅，疑似 / 不对应 / ...

@@ -1,0 +1,23 @@
+# 已验证组合（runs/2026-05-16_145640 16/16 全绿，3 min 38s）。
+# 复现问题时用：pip install -r requirements.lock
+# 日常开发用 requirements.txt 即可。
+#
+# ⚠️ --pre 显式声明：下面 b260514 后缀版本是 PyPI 上的 pre-release。
+# 因为 == 精确钉版 + 该版本只有 prerelease 形式，pip 实际能装上，但加 --pre
+# 让 intent 明确、避免上游某天发 stable 后 lock 文件被误解读为"过时锁"。
+--pre
+
+agent-framework==1.4.0
+agent-framework-a2a==1.0.0b260514
+agent-framework-declarative==1.0.0b260514
+agent-framework-openai==1.4.0
+agent-framework-orchestrations==1.0.0b260514
+openai-agents==0.17.2
+a2a-sdk==1.0.3
+mcp==1.27.1
+httpx==0.28.1
+uvicorn==0.32.0
+starlette==0.48.0
+python-dotenv==1.2.2
+pytest==8.4.2
+pytest-asyncio==0.26.0

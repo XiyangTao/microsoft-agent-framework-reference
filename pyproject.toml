@@ -1,0 +1,55 @@
+[project]
+name = "microsoft-agent-framework-reference"
+version = "0.1.0"
+description = "Microsoft Agent Framework 1.0 GA 16 个核心 pattern 的可运行参考实现，基于 DeepSeek V4-Flash"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "XiyangTao" }]
+urls = { Homepage = "https://github.com/XiyangTao/microsoft-agent-framework-reference" }
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::FutureWarning",
+    "ignore::DeprecationWarning",
+]
+markers = [
+    "live: 调真实 LLM 的测试（需配 .env，跑得慢）",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["runs", ".venv", "venv"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle / pyflakes
+    "I",             # isort
+    "UP",            # pyupgrade
+    "B",             # bugbear
+    "SIM",           # simplify
+]
+ignore = [
+    "E501",  # line too long（中文注释难免超）
+    "B008",  # mutable default in defaults
+    "SIM117", # nested with (a2a server 嵌套 with 是合理的)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

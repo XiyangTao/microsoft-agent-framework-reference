@@ -1,0 +1,24 @@
+# 顶层依赖。最低可工作版本 + minor 锁定（~=）。
+# 完整锁定到精确小版本号见 requirements.lock（已验证可跑通 16/16 pattern）。
+#
+# ⚠️ 显式 --pre：agent-framework 的多个子包（a2a / declarative / orchestrations
+# 等）在 PyPI 上目前只发布 pre-release（1.0.0bYYMMDD 格式）。
+# pip 在"只有 prerelease 可选"时会自动接受，但我们仍显式声明 --pre 以：
+#   1. 让读者一眼明白本工程依赖 prerelease
+#   2. 防御未来上游发布 stable 后 pip 自动 jump 到 stable 引发 API 漂移
+--pre
+
+agent-framework~=1.4
+agent-framework-a2a
+agent-framework-declarative
+agent-framework-openai~=1.4
+agent-framework-orchestrations
+openai-agents~=0.17
+a2a-sdk~=1.0
+mcp~=1.27
+httpx~=0.28
+uvicorn~=0.32
+starlette~=0.48
+python-dotenv~=1.0
+pytest~=8.0
+pytest-asyncio~=0.23

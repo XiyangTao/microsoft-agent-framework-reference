@@ -1,0 +1,42 @@
+name: 新增 Pattern / New pattern proposal
+description: 提议加一个新 pattern 到 patterns/
+title: "[pattern] "
+labels: [pattern]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Pattern 名（snake_case）
+      placeholder: streaming_summarizer
+    validations:
+      required: true
+
+  - type: input
+    id: category
+    attributes:
+      label: 类别
+      description: 编排 / 能力 / 生产 / 工程
+      placeholder: 生产
+    validations:
+      required: true
+
+  - type: textarea
+    id: oneliner
+    attributes:
+      label: 一句话
+      description: 像 README 列表里那样描述
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 场景 / 反场景
+    validations:
+      required: true
+
+  - type: textarea
+    id: api
+    attributes:
+      label: 核心 API 草图
+      render: python

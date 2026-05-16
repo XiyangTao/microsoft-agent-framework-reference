@@ -1,0 +1,27 @@
+# Declarative workflow: critic 分镜评审
+#
+# 把 maf_deepseek_demo.py 里 pattern_sequential 的 critic 部分用 YAML 描述出来。
+# 同样的 agent / 同样的 logic，但工程化路径是：YAML 配置 + WorkflowFactory.run()
+# 优势：业务流程版本化 / 跨语言部署 / code review 走配置而非代码。
+kind: Workflow
+
+trigger:
+  kind: OnConversationStart
+  id: critic_review
+
+  actions:
+    # 第一步：把用户输入塞给 critic agent
+    - kind: InvokeAzureAgent             # MAF 通用 agent invocation action
+      id: invoke_critic                  # （命名带 Azure 但接受任意 MAF agent）
+      agent:
+        name: Critic                     # 必须在 WorkflowFactory(agents=...) 注册
+      input:
+        messages: =Workflow.Inputs.input
+      output:
+        response: Local.review           # critic 输出存到 Local.review
+
+    # 第二步：把 review 作为最终输出 emit 出去
+    - kind: SendActivity
+      id: send_review
+      activity:
+        text: =Local.review
